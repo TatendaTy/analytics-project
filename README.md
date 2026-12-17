@@ -16,7 +16,6 @@ The project is centered on a fantasy football data domain and demonstrates how r
 
 ```
 analytics-project/
-├── api/                  # FastAPI application, database models, CRUD, tests
 ├── airflow/              # Airflow orchestration project and pipeline docs
 ├── streamlit/            # Streamlit UI for roster and team analytics
 ├── notebooks/            # Jupyter notebook workflows and helper client
@@ -31,6 +30,7 @@ analytics-project/
 In [api/main.py](api/main.py), I implemented a read-focused REST API for players, performances, leagues, teams, weeks, and aggregate counts.
 
 Key highlights:
+
 - OpenAPI-friendly endpoint metadata (summaries, descriptions, tags, operation IDs).
 - Query-based filtering with pagination and optional parameters.
 - Dependency-injected SQLAlchemy sessions.
@@ -42,6 +42,7 @@ Key highlights:
 In [airflow/readme.md](airflow/readme.md), the orchestration layer documents multi-DAG ingestion and upsert workflows into SQLite.
 
 Key highlights:
+
 - Multiple ingestion DAGs for leagues, teams, weeks, players, and bulk file loads.
 - Shared upsert logic for repeatable, idempotent loads.
 - Health-check-first execution patterns before data pulls.
@@ -52,14 +53,15 @@ Key highlights:
 The Streamlit frontend in [streamlit/streamlit_football_app.py](streamlit/streamlit_football_app.py) and [streamlit/page1.py](streamlit/page1.py) presents roster views and cross-league filtering.
 
 Key highlights:
+
 - Multi-page navigation architecture.
 - Sidebar controls and league-level filtering.
 - Data flattening and normalization for tabular display.
 - Streamlit caching for API-backed data retrieval to improve rerun performance.
 - Three built-in Streamlit visualizations on the Team Stats page:
-	- `st.bar_chart` for team roster size by team.
-	- `st.area_chart` for player position distribution.
-	- `st.line_chart` for player profile update trends by date.
+  - `st.bar_chart` for team roster size by team.
+  - `st.area_chart` for player position distribution.
+  - `st.line_chart` for player profile update trends by date.
 - Logging and exception handling for better supportability.
 
 ### 4. Exploratory Analytics (Notebooks)
@@ -71,6 +73,7 @@ The notebook workflow in [notebooks/shark_league_notebook.ipynb](notebooks/shark
 A major part of this project was not just building features, but diagnosing and resolving real integration issues across services.
 
 Notable customizations and fixes:
+
 - Fixed cross-service networking assumptions when containers accessed API services.
 - Completed and aligned SQLite schema expectations with DAG upsert logic.
 - Added robust handling paths in ingestion workflows to improve operational reliability.
@@ -97,16 +100,19 @@ These changes made the project substantially more production-like by reducing br
 ## How to Run (High Level)
 
 ### API
+
 - Enter [api](api)
 - Install dependencies from [api/requirements.txt](api/requirements.txt)
 - Run the FastAPI service
 
 ### Airflow
+
 - Enter [airflow](airflow)
 - Start services with Docker Compose
 - Trigger DAGs from Airflow UI or CLI
 
 ### Streamlit
+
 - Start the app locally with `streamlit run streamlit/streamlit_football_app.py`
 - The app connects by default to the hosted API at `https://fantasyfootball-api-service-lmm2.onrender.com`.
 - To use another API locally, set `API_BASE_URL` in a `.env` file or environment variable.
@@ -131,13 +137,14 @@ Recent Streamlit improvements include performance optimization and richer visual
 - Cached API fetches implemented in [streamlit/swc_simple_client.py](streamlit/swc_simple_client.py) using `st.cache_data` (TTL-based).
 - Team Rosters page updated to consume cached API responses in [streamlit/page1.py](streamlit/page1.py).
 - Team Stats page rebuilt with three native Streamlit charts in [streamlit/page2.py](streamlit/page2.py):
-	- Team roster sizes (`st.bar_chart`)
-	- Position mix by selected league (`st.area_chart`)
-	- Player update trend over time (`st.line_chart`)
+  - Team roster sizes (`st.bar_chart`)
+  - Position mix by selected league (`st.area_chart`)
+  - Player update trend over time (`st.line_chart`)
 
 ## Portfolio Value
 
 This project demonstrates practical, job-relevant data engineering capabilities:
+
 - Designing and documenting production-style APIs.
 - Building maintainable orchestration pipelines.
 - Modeling and persisting analytical datasets.
