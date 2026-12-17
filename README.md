@@ -25,19 +25,7 @@ analytics-project/
 
 ## What I Built
 
-### 1. API Layer (FastAPI)
-
-In [api/main.py](api/main.py), I implemented a read-focused REST API for players, performances, leagues, teams, weeks, and aggregate counts.
-
-Key highlights:
-
-- OpenAPI-friendly endpoint metadata (summaries, descriptions, tags, operation IDs).
-- Query-based filtering with pagination and optional parameters.
-- Dependency-injected SQLAlchemy sessions.
-- Structured schema validation using Pydantic models.
-- Test coverage in [api/test_main.py](api/test_main.py) and [api/test_crud.py](api/test_crud.py).
-
-### 2. Pipeline Orchestration (Airflow)
+### 1. Pipeline Orchestration (Airflow)
 
 In [airflow/readme.md](airflow/readme.md), the orchestration layer documents multi-DAG ingestion and upsert workflows into SQLite.
 
@@ -48,7 +36,7 @@ Key highlights:
 - Health-check-first execution patterns before data pulls.
 - Runtime connection configuration for API + SQLite targets.
 
-### 3. Analytics App (Streamlit)
+### 2. Analytics App (Streamlit)
 
 The Streamlit frontend in [streamlit/streamlit_football_app.py](streamlit/streamlit_football_app.py) and [streamlit/page1.py](streamlit/page1.py) presents roster views and cross-league filtering.
 
@@ -64,7 +52,7 @@ Key highlights:
   - `st.line_chart` for player profile update trends by date.
 - Logging and exception handling for better supportability.
 
-### 4. Exploratory Analytics (Notebooks)
+### 3. Exploratory Analytics (Notebooks)
 
 The notebook workflow in [notebooks/shark_league_notebook.ipynb](notebooks/shark_league_notebook.ipynb) supports data exploration and iterative analysis.
 
@@ -129,6 +117,8 @@ These changes made the project substantially more production-like by reducing br
    ```
 
 The API base URL is not a credential; no API secret is required for the currently hosted read-only backend.
+
+**Live app:** https://analytics-project-5d7dczgta283vd9aru7ewr.streamlit.app/
 
 ## Streamlit Enhancements
 
